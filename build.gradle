@@ -1,0 +1,40 @@
+import java.nio.file.Files
+
+buildscript {
+    apply from: "gradle/versions.gradle"
+    apply from: gradle.extended.files.modules
+
+    dependencies {
+        classpath additionals.nexus.gradlePlugin
+        classpath additionals.sonarqube.gradlePlugin
+        classpath additionals.license.gradlePlugin
+    }
+}
+
+plugins {
+    alias(libs.plugins.versions) apply true
+    alias(libs.plugins.kotlin.jvm) apply false
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        mavenLocal()
+    }
+}
+
+group = ext.groupId
+version = ext.version
+
+subprojects {
+    group = rootProject.ext.groupId
+    version = rootProject.ext.version
+
+    task allDeps(type: DependencyReportTask) {}
+
+    if (isSourcesModule(it)) {
+        apply from: gradle.extended.files.moduleSetup
+    }
+}

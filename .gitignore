@@ -36,3 +36,11 @@ hs_err_pid*
 
 # Netbeans files
 nbactions.xml
+
+tmp/
+.kotlin/
+.gradle/
+build/
+.DS_Store
+gradle/extended/
+local.properties

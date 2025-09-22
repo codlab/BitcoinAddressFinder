@@ -1,0 +1,9 @@
+[versions]
+kotlin = "2.0.0"
+versions = "0.47.0"
+
+[libraries]
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+versions = { id = "com.github.ben-manes.versions", version.ref = "versions" }
